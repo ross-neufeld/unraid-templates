@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kibbl</Name>
+  <Repository>ghcr.io/ross-neufeld/kibbl:latest</Repository>
+  <Registry>https://github.com/users/ross-neufeld/packages/container/package/kibbl</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Overview>Kibbl keeps the health records for your dogs and cats in one place. Log vet visits with the clinic, reason, cost and vaccines, track ongoing conditions, weight and care reminders, and see which shots are overdue or coming due. Store vet documents and photos, print a care sheet for sitters, and get daily reminders through Home Assistant or your phone calendar. One small container with no database server. Everything lives in the /data folder.</Overview>
+  <Category>Tools: HomeAutomation:</Category>
+  <WebUI>http://[IP]:[PORT:8380]/</WebUI>
+  <Support>https://github.com/ross-neufeld/unraid-templates/issues</Support>
+  <Project>https://github.com/ross-neufeld/unraid-templates#kibbl</Project>
+  <TemplateURL>https://raw.githubusercontent.com/ross-neufeld/unraid-templates/main/kibbl.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/ross-neufeld/unraid-templates/main/images/kibbl.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <Config Name="Web UI port" Target="8380" Default="8380" Mode="tcp" Description="Port for the Kibbl web page." Type="Port" Display="always" Required="true" Mask="false">8380</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/kibbl" Mode="rw" Description="Database and pet photos. Back up this folder." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/kibbl</Config>
+  <Config Name="Password" Target="APP_PASSWORD" Default="" Mode="" Description="Password to sign in to Kibbl. Required. Changing it signs everyone out." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Backups" Target="/data/backups" Default="/mnt/user/appdata/kibbl/backups" Mode="rw" Description="Where the nightly database copies go. Point it at another share to keep backups off the appdata drive." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/kibbl/backups</Config>
+  <Config Name="Google Maps API key" Target="GOOGLE_MAPS_API_KEY" Default="" Mode="" Description="Optional. Easier to set in Kibbl under Menu › Integrations, which overrides this." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Clinic search location" Target="PLACES_LOCATION" Default="" Mode="" Description="Optional latitude,longitude. Easier to set in Kibbl under Menu › Integrations." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Claude API key" Target="ANTHROPIC_API_KEY" Default="" Mode="" Description="Optional, for scanning receipts. Easier to set in Kibbl under Menu › Integrations." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Clinic search country" Target="PLACES_REGION" Default="ca" Mode="" Description="Two-letter country code that clinic search is limited to. Leave blank for anywhere." Type="Variable" Display="advanced" Required="false" Mask="false">ca</Config>
+  <Config Name="Currency" Target="CURRENCY" Default="CAD" Mode="" Description="Three-letter currency code used to show costs." Type="Variable" Display="advanced" Required="false" Mask="false">CAD</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns the data folder." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns the data folder." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>
